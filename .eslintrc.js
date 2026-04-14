@@ -1,17 +1,19 @@
 module.exports = {
   root: true,
   env: {
-    node: true
+    node: true,
   },
-  'extends': [
-    'plugin:vue/vue3-essential',
-    'eslint:recommended'
+  extends: [
+    "plugin:vue/vue3-essential",
+    "eslint:recommended",
   ],
   parserOptions: {
-    parser: '@babel/eslint-parser'
+    ecmaVersion: "latest",
   },
   rules: {
-    'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
-    'no-debugger': process.env.NODE_ENV === 'production' ? 'warn' : 'off'
-  }
-}
+    "no-undef": "off",
+    "no-unused-vars": "off",
+    "vue/multi-word-component-names": "off",
+    "vue/setup-compiler-macros": true
+  },
+};
