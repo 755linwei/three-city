@@ -15,11 +15,14 @@ export default class AlarmSprite {
       blending: THREE.AdditiveBlending,
       transparent: true,
       depthTest: false,
+      
     });
 
     this.mesh = new THREE.Sprite(material);
 
-    this.mesh.position.set(position.x, 3.5, position.z);
+    this.mesh.position.set(position.x, 0.7, position.z);
+     // ✅ 缩小图标（核心修复）
+    this.mesh.scale.set(0.3, 0.3, 1);
     // 2.我们去声明一个数组属性，用来装传进来的函数，点一次传进来一个，这样的作用是如果点击一次你有多个事件回调我都可以依次执行
     this.fns = [];
     // 4.创建射线

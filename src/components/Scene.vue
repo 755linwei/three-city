@@ -25,7 +25,7 @@ import controls from "@/three/controls";//轨道控制器
 import animate from "@/three/animate";//动画
 import createMesh from "@/three/createMesh";//创建基础网格
 import "@/three/init";//初始化场景
-import AlarmSprite from "@/three/mesh/alarmSprite";//报警精灵
+import AlarmSprite from "@/three/Sprite/alarmSprite";//报警精灵
 import LightWall from "@/three/mesh/lightWall";//光墙
 import Flyline from "@/three/mesh/flyLine";//飞线
 import LightRander from "@/three/mesh/lightRander";//光线渲染
@@ -41,22 +41,22 @@ let isRain = ref(false);
 
 let mapFn = {
   火警: (position, index) => {
-    const lightWall = new LightWall(1, 2, position);
-    lightWall.eventListIndex = index;
-    scene.add(lightWall.mesh);
-    meshList.push(lightWall);
+    // const lightWall = new LightWall(1, 2, position);
+    // lightWall.eventListIndex = index;
+    // scene.add(lightWall.mesh);
+    // meshList.push(lightWall);
   },
   治安: (position, index) => {
-    const lightWall = new Flyline(position);
-    lightWall.eventListIndex = index;
-    scene.add(lightWall.mesh);
-    meshList.push(lightWall);
+    // const lightWall = new Flyline(position);
+    // lightWall.eventListIndex = index;
+    // scene.add(lightWall.mesh);
+    // meshList.push(lightWall);
   },
   电力: (position, index) => {
-    const lightWall = new LightRander(2, position);
-    lightWall.eventListIndex = index;
-    scene.add(lightWall.mesh);
-    meshList.push(lightWall);
+    // const lightWall = new LightRander(2, position);
+    // lightWall.eventListIndex = index;
+    // scene.add(lightWall.mesh);
+    // meshList.push(lightWall);
   },
 };
 
@@ -96,10 +96,11 @@ watch(
       item.remove();
     });
     val.forEach((item, i) => {
-      const position = {
-        x: item.position.x / 5 - 10,
-        z: item.position.y / 5 - 10,
-      };
+ // ✅ 新代码（正确，让点落在城市范围内）
+const position = {
+  x: item.position.x / 10,  // 把 5-50 映射到 0.5-5，适配城市大小
+  z: item.position.y / 10,  // Mock y → Three.js z
+};
       const alarmSPrite = new AlarmSprite(item.name, position);
       alarmSPrite.onClick(() => {
         eventBus.emit("alarmClick", { name: item.name, index: i });

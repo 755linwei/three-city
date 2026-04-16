@@ -8,8 +8,8 @@
 					<h2>柱形图</h2>
 					 <v-chart 
       ref="chart1" 
-      :option="chartOption1" 
-      style="width: 8rem; height: 32vh"
+      :option="chartOption1" class="v-chart"
+     
     />
 
 					<div class="panel-footer"></div>
@@ -19,8 +19,8 @@
 					<h2>折线图</h2>
 				 <v-chart 
       ref="chart2" 
-      :option="chartOption2" 
-      style="width: 8rem; height: 32vh"
+      :option="chartOption2"  class="v-chart"
+     
     />
 					<div class="panel-footer"></div>
 
@@ -29,8 +29,8 @@
 					<h2>扇形图</h2>
 					 <v-chart 
       ref="chart3" 
-      :option="chartOption3" 
-      style="width: 8rem; height: 32vh"
+      :option="chartOption3" class="v-chart"
+      
     />
 					<div class="panel-footer"></div>
 
@@ -102,9 +102,9 @@ const handleClick = (item, i) => {
 };
 var chartOption1 = {
 		grid: {
-			left: '22%',
+			left: '15%',
 			top: '10%',
-			bottom: '10%',
+			bottom: '8%',
 		},
 		xAxis: {
 			show: false,
@@ -458,7 +458,7 @@ var chartOption2 = {
   padding: 0.4rem 0;
 } */
 .column {
-  flex: 3;
+  max-width: 10rem;
 }
 .column .panel {
   position: relative;
@@ -467,6 +467,22 @@ var chartOption2 = {
   margin-bottom: 0.1875rem;
   border: 1px solid rgba(25, 186, 139, 0.17);
   background: url(@/assets/images/line1.png) rgba(255, 255, 255, 0.04);
+}
+/* 父面板固定结构 */
+.panel {
+  width: 8rem;
+  height: 32vh;
+  min-height: 200px; /* 保底高度 */
+  display: flex;
+  flex-direction: column;
+}
+.panel h2 {
+  height: 30px; /* 标题固定高度 */
+  margin: 0;
+  color: #fff;
+}
+.panel .v-chart {
+  flex: 1; /* 占满剩余空间 */
 }
 .column .panel::before {
   position: absolute;

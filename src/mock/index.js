@@ -20,8 +20,8 @@ Mock.mock('http://127.0.0.1:4523/m1/5754800-5438030-default/api/smartcity/list',
       "type": "城市异常预警",
       "time": "@datetime('HH:mm:ss')",
       "position": {
-        "x": "@integer(10, 90)",
-        "y": "@integer(10, 90)"
+        "x": "@integer(-15, 15)", 
+"y": "@integer(-15, 15)"
       }
     }
   ]
